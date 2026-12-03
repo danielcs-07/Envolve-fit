@@ -38,61 +38,115 @@ const smooth = { duration: .29, ease: [.22, 1, .36, 1] };
 
 const tutorialContent = {
   trainer: [
-    { title: "Bem-vindo ao Evolve Fit!", body: "Este é seu espaço de trabalho como treinador. Aqui você acompanha alunos, organiza fichas e observa a evolução da sua equipe.", target: "Visão geral", tip: "Comece pelo resumo para entender o que merece sua atenção." },
-    { title: "Conheça seus alunos", body: "Na área Alunos você pode localizar pessoas, consultar o plano e abrir o perfil individual. Na versão completa, aqui estarão os dados sincronizados.", target: "Alunos", tip: "Use a busca para encontrar rapidamente alguém pelo nome." },
-    { title: "Monte fichas de treino", body: "Em Fichas de treino você organiza os planos. Use Nova ficha para criar um rascunho e depois evolua a prescrição com exercícios, séries, repetições e orientações.", target: "Fichas de treino", tip: "Revise a ficha antes de disponibilizá-la ao aluno." },
-    { title: "Acompanhe a evolução", body: "A área Acompanhamento reúne indicadores e frequência. Observe a regularidade e use essas informações para orientar as próximas decisões.", target: "Acompanhamento", tip: "Os indicadores desta demonstração são exemplos, não dados reais." },
-    { title: "Você está pronto!", body: "Você pode rever este guia quando quiser pelo botão de ajuda. Explore o menu e experimente as telas no seu ritmo.", target: "Central de ajuda", tip: "Esta versão é demonstrativa e ainda não está conectada ao Firebase." }
+    { title: "Bem-vindo ao Evolve Fit!", body: "Vamos fazer um tour rápido pela área do treinador. Você vai conhecer os principais caminhos para organizar sua rotina.", target: "nav-users", page: "home", label: "Visão geral", tip: "O painel inicial reúne os indicadores e as atividades recentes." },
+    { title: "Encontre seus alunos", body: "Acesse a lista para pesquisar alunos, conferir o plano e abrir o perfil individual.", target: "trainer-student-list", page: "users", label: "Alunos", tip: "Use a busca para localizar alguém pelo nome, plano ou situação." },
+    { title: "Organize os treinos", body: "A biblioteca reúne as fichas da demonstração. É aqui que você começa a organizar os planos de treino.", target: "nav-dumbbell", page: "dumbbell", label: "Fichas de treino", tip: "Abra uma ficha para conferir o resumo e o aluno relacionado." },
+    { title: "Crie uma nova ficha", body: "O botão destacado abre o formulário de criação. Nesta demonstração, você pode criar um rascunho para conhecer o fluxo.", target: "trainer-new-workout", page: "dumbbell", label: "Nova ficha", tip: "Preencha o nome, selecione o aluno e salve o rascunho. Ele fica somente nesta demonstração." },
+    { title: "Acompanhe os resultados", body: "A área de acompanhamento reúne indicadores e gráficos para observar a atividade da equipe.", target: "nav-chart", page: "chart", label: "Acompanhamento", tip: "Use os indicadores como apoio para conversar com seus alunos." },
+    { title: "Pronto para começar!", body: "Você já conhece os principais caminhos. Se bater alguma dúvida, abra Ajuda no topo da tela e reveja este passo a passo.", target: "help-trigger", page: "home", label: "Central de ajuda", tip: "Os dados exibidos agora são fictícios. A conexão com Firebase será feita em outra etapa." }
   ],
   student: [
-    { title: "Bem-vindo à sua área de treino!", body: "Aqui você encontra o treino do dia, acompanha o que já concluiu e consulta seu histórico. Vamos conhecer cada parte.", target: "Início", tip: "O cartão principal mostra o treino sugerido para hoje." },
-    { title: "Encontre seu treino", body: "Abra Meu treino para ver os exercícios, séries e repetições. Toque em cada exercício para marcar quando terminar.", target: "Meu treino", tip: "Seu progresso é atualizado conforme você marca os exercícios." },
-    { title: "Veja sua evolução", body: "Em Evolução você encontra indicadores de frequência e progresso. Use esses dados para acompanhar sua consistência ao longo do tempo.", target: "Evolução", tip: "Na versão conectada, os dados virão dos seus registros reais." },
-    { title: "Consulte seu histórico", body: "O Histórico reúne as sessões realizadas. É um jeito fácil de lembrar o que você já treinou.", target: "Histórico", tip: "Converse com seu treinador se precisar ajustar o plano." },
-    { title: "Tudo pronto!", body: "Você pode abrir este tutorial novamente na Central de ajuda sempre que tiver dúvidas.", target: "Central de ajuda", tip: "Bom treino. Respeite seus limites e siga as orientações do profissional." }
+    { title: "Bem-vindo à sua área!", body: "Este espaço foi pensado para você encontrar o treino, registrar sua sessão e acompanhar seu progresso.", target: "student-home-card", page: "home", label: "Início", tip: "O cartão principal mostra o treino sugerido para hoje." },
+    { title: "Abra seu treino", body: "Entre em Meu treino para ver os exercícios, séries e repetições da sessão.", target: "nav-dumbbell", page: "dumbbell", label: "Meu treino", tip: "Confira as orientações antes de começar cada exercício." },
+    { title: "Registre cada exercício", body: "Toque em um exercício para marcar como concluído. A barra de progresso acompanha suas marcações.", target: "student-exercise", page: "dumbbell", label: "Lista de exercícios", tip: "Você pode desmarcar um exercício se tocar nele novamente." },
+    { title: "Acompanhe sua evolução", body: "Na área Evolução você encontra indicadores e gráficos para observar sua consistência.", target: "nav-chart", page: "chart", label: "Evolução", tip: "Na versão conectada, os indicadores serão alimentados pelos seus registros reais." },
+    { title: "Consulte seu histórico", body: "O histórico reúne as sessões realizadas para você lembrar o que já treinou.", target: "nav-calendar", page: "calendar", label: "Histórico", tip: "Se precisar mudar o treino, converse com seu treinador." },
+    { title: "Tudo pronto. Bom treino!", body: "Você pode rever este guia quando quiser. Basta abrir Ajuda no topo da tela e escolher o tutorial completo.", target: "help-trigger", page: "home", label: "Central de ajuda", tip: "Esta versão é demonstrativa. Nenhum dado real é enviado ou alterado." }
   ]
 };
+
+function findVisibleTourTarget(target) {
+  const candidates = [...document.querySelectorAll('[data-tour="' + target + '"]')];
+  return candidates.find(element => {
+    const rect = element.getBoundingClientRect();
+    const style = window.getComputedStyle(element);
+    return rect.width > 0 && rect.height > 0 && style.visibility !== "hidden" && style.display !== "none";
+  }) || null;
+}
+
 function Tutorial({ role, onClose, onNavigate }) {
   const [step, setStep] = useState(0);
-  const items = tutorialContent[role];
+  const [spotlight, setSpotlight] = useState(null);
+  const items = tutorialContent[role] || tutorialContent.trainer;
   const current = items[step];
   const last = step === items.length - 1;
-  const destination = role === "trainer" ? ["home", "users", "dumbbell", "chart", "home"] : ["home", "dumbbell", "chart", "calendar", "home"];
-  return <motion.div className="guide-backdrop" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onMouseDown={onClose}>
-    <motion.section className="guide-card" initial={{ opacity: 0, y: 28, scale: .96 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 18, scale: .98 }} transition={smooth} onMouseDown={e => e.stopPropagation()} role="dialog" aria-modal="true" aria-labelledby="guide-title">
+
+  useEffect(() => { onNavigate(current.page); }, [current.page, onNavigate]);
+
+  useEffect(() => {
+    let frame = 0;
+    let cancelled = false;
+    const measure = () => {
+      if (cancelled) return;
+      const element = findVisibleTourTarget(current.target);
+      if (!element) { setSpotlight(null); return; }
+      element.scrollIntoView({ behavior: "smooth", block: "center", inline: "nearest" });
+      const rect = element.getBoundingClientRect();
+      const pad = 7;
+      setSpotlight({
+        top: Math.max(8, rect.top - pad),
+        left: Math.max(8, rect.left - pad),
+        width: Math.min(window.innerWidth - 16, rect.width + pad * 2),
+        height: Math.min(window.innerHeight - 16, rect.height + pad * 2)
+      });
+    };
+    frame = window.requestAnimationFrame(measure);
+    const onViewportChange = () => window.requestAnimationFrame(measure);
+    window.addEventListener("resize", onViewportChange);
+    window.addEventListener("scroll", onViewportChange, true);
+    return () => {
+      cancelled = true;
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener("resize", onViewportChange);
+      window.removeEventListener("scroll", onViewportChange, true);
+    };
+  }, [current.target, current.page, step]);
+
+  useEffect(() => {
+    const onKeyDown = event => { if (event.key === "Escape") onClose(); };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [onClose]);
+
+  const move = direction => setStep(value => Math.min(items.length - 1, Math.max(0, value + direction)));
+  return <motion.div className="guide-backdrop" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} aria-live="polite">
+    {spotlight && <motion.div className="guide-spotlight" initial={{ opacity: 0, scale: .97 }} animate={{ opacity: 1, scale: 1 }} transition={smooth} style={{ top: spotlight.top, left: spotlight.left, width: spotlight.width, height: spotlight.height }} aria-hidden="true"/>}
+    <motion.section className="guide-card" initial={{ opacity: 0, y: 28, scale: .96 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 18, scale: .98 }} transition={smooth} role="dialog" aria-modal="true" aria-labelledby="guide-title" aria-describedby="guide-description">
       <div className="guide-top"><span className="guide-symbol"><Icon name="spark" size={22}/></span><button className="icon-button" onClick={onClose} aria-label="Fechar tutorial"><Icon name="close"/></button></div>
-      <div className="guide-progress"><span style={{ width: ((step + 1) / items.length * 100) + "%" }}/></div>
-      <span className="eyebrow">GUIA INICIAL · {role === "trainer" ? "TREINADOR" : "ALUNO"} · ETAPA {step + 1} DE {items.length}</span>
-      <h2 id="guide-title">{current.title}</h2><p className="guide-body">{current.body}</p>
-      <div className="guide-tip"><Icon name="spark" size={17}/><span><strong>{current.target}</strong><br/>{current.tip}</span></div>
-      <div className="guide-footer"><button className="button button-soft" onClick={onClose}>Pular tutorial</button><div><button className="guide-back" disabled={step === 0} onClick={() => setStep(v => Math.max(0, v - 1))}>Voltar</button><button className="button button-primary" onClick={() => { if (last) onClose(); else { onNavigate(destination[step + 1]); setStep(v => v + 1); } }}>{last ? "Começar a usar" : "Próximo"} <Icon name="arrow" size={16}/></button></div></div>
+      <div className="guide-progress" aria-label={"Etapa " + (step + 1) + " de " + items.length}><span style={{ width: ((step + 1) / items.length * 100) + "%" }}/></div>
+      <div className="guide-step-line"><span className="eyebrow">GUIA {role === "trainer" ? "DO TREINADOR" : "DO ALUNO"}</span><span className="guide-counter">{step + 1} / {items.length}</span></div>
+      <h2 id="guide-title">{current.title}</h2><p className="guide-body" id="guide-description">{current.body}</p>
+      <div className="guide-target"><span className="guide-target-icon"><Icon name="target" size={17}/></span><span><small>ONDE ENCONTRAR</small><strong>{current.label}</strong></span><span className="guide-target-status">{spotlight ? "Destacado na tela" : "Veja a orientação"}</span></div>
+      <div className="guide-tip"><Icon name="spark" size={17}/><span>{current.tip}</span></div>
+      <div className="guide-footer"><button className="button button-soft" onClick={onClose}>Pular guia</button><div><button className="guide-back" disabled={step === 0} onClick={() => move(-1)}>Voltar</button><button className="button button-primary" onClick={() => last ? onClose() : move(1)}>{last ? "Começar a usar" : "Próximo"} <Icon name="arrow" size={16}/></button></div></div>
     </motion.section>
   </motion.div>;
 }
-function HelpCenter({ role, onClose, onTutorial }) {
+
+function HelpCenter({ role, onClose, onTutorial, onNavigateHelp }) {
   const trainerHelp = [
-    ["Painel inicial", "Veja os indicadores, atividades recentes e pontos que precisam de atenção."],
-    ["Alunos", "Entre em Alunos, pesquise pelo nome e abra um perfil para consultar as informações."],
-    ["Fichas de treino", "Acesse Fichas de treino e escolha Nova ficha para começar um rascunho."],
-    ["Acompanhamento", "Consulte os indicadores de frequência e a evolução geral da equipe."]
+    ["Painel inicial", "Veja os indicadores, atividades recentes e pontos que precisam de atenção.", "home"],
+    ["Alunos", "Entre em Alunos, pesquise pelo nome e abra um perfil para consultar as informações.", "users"],
+    ["Fichas de treino", "Acesse Fichas de treino e use Nova ficha para criar um rascunho.", "dumbbell"],
+    ["Acompanhamento", "Consulte os indicadores de frequência e a evolução geral da equipe.", "chart"]
   ];
   const studentHelp = [
-    ["Início", "Confira o treino sugerido e o resumo do seu progresso."],
-    ["Meu treino", "Abra a sessão, confira séries e repetições e marque cada exercício ao concluir."],
-    ["Evolução", "Acompanhe seus indicadores e a regularidade dos treinos."],
-    ["Histórico", "Consulte as sessões registradas anteriormente."]
+    ["Início", "Confira o treino sugerido e o resumo do seu progresso.", "home"],
+    ["Meu treino", "Abra a sessão, confira séries e repetições e marque cada exercício ao concluir.", "dumbbell"],
+    ["Evolução", "Acompanhe seus indicadores e a regularidade dos treinos.", "chart"],
+    ["Histórico", "Consulte as sessões registradas anteriormente.", "calendar"]
   ];
+  const topics = role === "trainer" ? trainerHelp : studentHelp;
   return <motion.div className="guide-backdrop" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onMouseDown={onClose}>
     <motion.section className="help-card" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 16 }} onMouseDown={e => e.stopPropagation()} role="dialog" aria-modal="true" aria-labelledby="help-title">
       <div className="sheet-top"><span className="eyebrow">EVOLVE FIT · CENTRAL DE AJUDA</span><button className="icon-button" onClick={onClose} aria-label="Fechar ajuda"><Icon name="close"/></button></div>
-      <h2 id="help-title">Como podemos ajudar?</h2><p className="help-intro">Orientações rápidas para você encontrar cada recurso.</p>
-      <div className="help-topics">{(role === "trainer" ? trainerHelp : studentHelp).map(([title, body], i) => <div className="help-topic" key={title}><span>{String(i + 1).padStart(2, "0")}</span><div><strong>{title}</strong><p>{body}</p></div></div>)}</div>
+      <h2 id="help-title">Como podemos ajudar?</h2><p className="help-intro">Escolha uma área para entender onde encontrar cada recurso.</p>
+      <div className="help-topics">{topics.map(([title, body, slug], i) => <button type="button" className="help-topic help-topic-button" key={title} onClick={() => { onClose(); onNavigateHelp(slug); }}><span>{String(i + 1).padStart(2, "0")}</span><div><strong>{title}</strong><p>{body}</p></div><Icon name="chevron" size={17}/></button>)}</div>
       <div className="help-note"><Icon name="info" size={18}/><span>Esta é uma demonstração independente. Os dados são fictícios e ainda não são enviados ao Firebase.</span></div>
       <button className="button button-primary help-restart" onClick={onTutorial}>Assistir ao tutorial completo <Icon name="arrow" size={16}/></button>
     </motion.section>
   </motion.div>;
-}
-\nfunction Icon({ name, size = 20 }) {
+}function Icon({ name, size = 20 }) {
   const paths = {
     home: <><rect x="3" y="3" width="7" height="7" rx="1.4"/><rect x="14" y="3" width="7" height="7" rx="1.4"/><rect x="3" y="14" width="7" height="7" rx="1.4"/><rect x="14" y="14" width="7" height="7" rx="1.4"/></>,
     users: <><circle cx="9" cy="8" r="3.1"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M17 5a3 3 0 0 1 0 6M17 14a5 5 0 0 1 4 5v1"/></>,
@@ -111,7 +165,8 @@ function HelpCenter({ role, onClose, onTutorial }) {
     trend: <><path d="m3 16 6-6 4 4 8-8M15 6h6v6"/></>,
     spark: <path d="m12 2 2.3 7.7L22 12l-7.7 2.3L12 22l-2.3-7.7L2 12l7.7-2.3z"/>,
     notification: <><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></>,
-    filter: <><path d="M3 5h18M7 12h10M10 19h4"/></>,\n    help: <><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 4.2 1.8c-1.1 1-1.8 1.3-1.8 3M12 17h.01"/></>,\n    info: <><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></>
+    filter: <><path d="M3 5h18M7 12h10M10 19h4"/></>,\n    help: <><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 4.2 1.8c-1.1 1-1.8 1.3-1.8 3M12 17h.01"/></>,
+    target: <><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 2v3M22 12h-3M12 22v-3M2 12h3"/></>,\n    info: <><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></>
   };
   return <svg viewBox="0 0 24 24" width={size} height={size} fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{paths[name] || paths.home}</svg>;
 }
@@ -199,7 +254,7 @@ function NewWorkout({ onClose, onAdd }) {
 }
 function TrainerPage({ page, openClient, openNew, workouts }) {
   const [search, setSearch] = useState("");
-  const newButton = <motion.button whileTap={{ scale: .97 }} className="button button-primary" onClick={openNew}><Icon name="plus" size={17}/> Nova ficha</motion.button>;
+  const newButton = <motion.button whileTap={{ scale: .97 }} data-tour="trainer-new-workout" className="button button-primary" onClick={openNew}><Icon name="plus" size={17}/> Nova ficha</motion.button>;
   if (page === "home") return <Page id="trainer-home">
     <Headline tag="ÁREA DO TREINADOR / VISÃO GERAL" title={<>Bom dia, <em>personal.</em></>} subtitle="Uma visão clara dos seus alunos e da operação de hoje." button={newButton}/>
     <div className="metrics-grid"><Metric title="Alunos ativos" icon="users" value="24" footer="Cadastros acompanhados"/><Metric title="Treinos esta semana" icon="check" value="60" footer="Sessões concluídas" emphasis/><Metric title="Fichas publicadas" icon="dumbbell" value="38" footer="Disponíveis para alunos"/><Metric title="Precisam de atenção" icon="notification" value="03" footer="Alunos para acompanhar"/></div>
@@ -209,10 +264,10 @@ function TrainerPage({ page, openClient, openNew, workouts }) {
   </Page>;
   if (page === "users") return <Page id="trainer-users">
     <Headline tag="GESTÃO / ALUNOS" title="Seus alunos" subtitle="Tudo o que você precisa para acompanhar cada pessoa." button={newButton}/>
-    <Section title="Alunos cadastrados" subtitle="Clique em um aluno para abrir o perfil em um painel deslizante." aside={<span className="section-caption">{clients.length} ALUNOS</span>}>
+    <div data-tour="trainer-student-list"><Section title="Alunos cadastrados" subtitle="Clique em um aluno para abrir o perfil em um painel deslizante." aside={<span className="section-caption">{clients.length} ALUNOS</span>}>
       <label className="search-input"><Icon name="search" size={17}/><input value={search} onChange={e => setSearch(e.target.value)} placeholder="Pesquisar por nome, plano ou situação" aria-label="Pesquisar alunos"/></label>
       <ClientList onOpen={openClient} search={search}/>
-    </Section>
+    </Section></div>
   </Page>;
   if (page === "dumbbell") return <Page id="trainer-workouts">
     <Headline tag="TREINAMENTO / FICHAS" title="Biblioteca de treinos" subtitle="Organize e crie prescrições com mais facilidade." button={newButton}/>
@@ -232,14 +287,14 @@ function StudentPage({ page, setPage, done, setDone, completed, setCompleted }) 
   const completedCount = done.filter(Boolean).length;
   if (page === "home") return <Page id="student-home">
     <Headline tag="SEU TREINO / HOJE" title={<>Seu progresso <em>continua.</em></>} subtitle="Seu próximo passo está pronto quando você estiver."/>
-    <div className="student-grid"><div className="training-feature"><span className="eyebrow">TREINO DE HOJE</span><h2>Inferiores · Treino A</h2><p>Quatro exercícios selecionados para você evoluir com consistência.</p><div className="feature-facts"><span><Icon name="dumbbell" size={16}/> 4 exercícios</span><span><Icon name="clock" size={16}/> ~50 minutos</span></div>
+    <div className="student-grid"><div className="training-feature" data-tour="student-home-card"><span className="eyebrow">TREINO DE HOJE</span><h2>Inferiores · Treino A</h2><p>Quatro exercícios selecionados para você evoluir com consistência.</p><div className="feature-facts"><span><Icon name="dumbbell" size={16}/> 4 exercícios</span><span><Icon name="clock" size={16}/> ~50 minutos</span></div>
       <button className="button button-primary" onClick={() => setPage("dumbbell")}>Abrir meu treino <Icon name="arrow" size={17}/></button></div>
       <Section title="Seu ritmo" subtitle="Cada sessão conta."><div className="student-big"><strong>{completedCount}/4</strong><span>Exercícios marcados</span></div><div className="progress-track"><motion.div initial={{ width: 0 }} animate={{ width: (completedCount / 4 * 100) + "%" }} transition={{ type: "spring", stiffness: 160 }}/></div></Section>
     </div>
   </Page>;
   if (page === "dumbbell") return <Page id="student-training">
     <Headline tag="EXECUÇÃO DO TREINO" title="Inferiores · Treino A" subtitle="Marque os exercícios para testar as animações de progresso." button={<Chip tone={completed ? "ok" : "neutral"}>{completed ? "Concluído na demo" : "Em andamento"}</Chip>}/>
-    <div className="training-list">{moves.map((move, i) => <motion.button layout key={move} whileTap={{ scale: .99 }} className={"exercise-line " + (done[i] ? "done" : "")}
+    <div className="training-list">{moves.map((move, i) => <motion.button layout key={move} whileTap={{ scale: .99 }} data-tour={i === 0 ? "student-exercise" : undefined} className={"exercise-line " + (done[i] ? "done" : "")}
       onClick={() => { setCompleted(false); setDone(arr => arr.map((v, j) => i === j ? !v : v)); }} aria-pressed={done[i]}>
       <span className="exercise-num">{String(i + 1).padStart(2, "0")}</span><span className="exercise-copy"><strong>{move}</strong><small>3 séries · 10–12 repetições</small></span>
       <motion.span className="check-square" animate={{ scale: done[i] ? [1, 1.23, 1] : 1 }} transition={{ duration: .22 }}>{done[i] ? <Icon name="check" size={19}/> : null}</motion.span>
@@ -272,14 +327,14 @@ export default function App() {
     <aside className="sidebar">
       <button className="wordmark" onClick={() => setPage("home")} aria-label="Ir para início"><span className="logo-mark">E<span>✦</span></span><span>EVOLVE<span className="brand-accent">FIT</span><small>TRAINING PLATFORM</small></span></button>
       <div className="side-label">WORKSPACE</div>
-      <nav className="side-nav" aria-label="Navegação principal">{nav.map(([slug, label]) => <button key={slug} className={"nav-button " + (page === slug ? "selected" : "")} onClick={() => setPage(slug)} aria-current={page === slug ? "page" : undefined}>
+      <nav className="side-nav" aria-label="Navegação principal">{nav.map(([slug, label]) => <button key={slug} data-tour={"nav-" + slug} className={"nav-button " + (page === slug ? "selected" : "")} onClick={() => setPage(slug)} aria-current={page === slug ? "page" : undefined}>
         {page === slug && <motion.span layoutId="nav-highlight" className="nav-highlight" transition={{ type: "spring", stiffness: 450, damping: 38 }}/>}
         <Icon name={slug}/><span>{label}</span></button>)}</nav>
       <div className="sidebar-bottom"><div className="side-feature"><Icon name="spark" size={19}/><strong>Uma nova experiência.</strong><p>Transições suaves e tudo no seu ritmo.</p></div><span className="side-footer">EVOLVE FIT 3.0 · PROTÓTIPO</span></div>
     </aside>
     <div className="main">
       <header className="topbar"><div className="topbar-location"><span className="crumb">Workspace</span><Icon name="chevron" size={15}/><strong>{sectionTitle}</strong></div>
-        <div className="topbar-actions"><button className="help-trigger" onClick={() => setHelpOpen(true)} aria-label="Abrir central de ajuda"><Icon name="help" size={18}/><span>Ajuda</span></button><div className="role-switch" role="group" aria-label="Área do aplicativo"><button className={role === "trainer" ? "active" : ""} onClick={() => chooseRole("trainer")}>Treinador</button><button className={role === "student" ? "active" : ""} onClick={() => chooseRole("student")}>Aluno</button></div><span className="top-avatar">EF</span></div>
+        <div className="topbar-actions"><button data-tour="help-trigger" className="help-trigger" onClick={() => setHelpOpen(true)} aria-label="Abrir central de ajuda"><Icon name="help" size={18}/><span>Ajuda</span></button><div className="role-switch" role="group" aria-label="Área do aplicativo"><button className={role === "trainer" ? "active" : ""} onClick={() => chooseRole("trainer")}>Treinador</button><button className={role === "student" ? "active" : ""} onClick={() => chooseRole("student")}>Aluno</button></div><span className="top-avatar">EF</span></div>
       </header>
       <div className="demo-note"><span className="demo-pulse"/> DEMONSTRAÇÃO INTERATIVA <span>· Sem conexão com dados reais</span></div>
       <main className="page-content"><AnimatePresence mode="wait" initial={false}>
@@ -289,10 +344,10 @@ export default function App() {
             : <StudentPage page={page} setPage={setPage} done={done} setDone={setDone} completed={completed} setCompleted={setCompleted}/>}
         </motion.div>
       </AnimatePresence></main>
-      <nav className="mobile-nav" aria-label="Navegação móvel">{nav.map(([slug, label]) => <button key={slug} onClick={() => setPage(slug)} className={page === slug ? "active" : ""} aria-current={page === slug ? "page" : undefined}>
+      <nav className="mobile-nav" aria-label="Navegação móvel">{nav.map(([slug, label]) => <button key={slug} onClick={() => setPage(slug)} data-tour={"nav-" + slug} className={page === slug ? "active" : ""} aria-current={page === slug ? "page" : undefined}>
         <Icon name={slug} size={19}/><span>{label}</span></button>)}</nav>
     </div>
     <AnimatePresence>{selectedClient && <StudentDetail key={selectedClient.id} client={selectedClient} onClose={() => setSelectedClient(null)}/>}</AnimatePresence>
-    <AnimatePresence>{builderOpen && <NewWorkout key="new-workout" onClose={() => setBuilderOpen(false)} onAdd={w => setWorkouts(items => [w, ...items])}/>}</AnimatePresence>\n    <AnimatePresence>{helpOpen && <HelpCenter role={role} onClose={() => setHelpOpen(false)} onTutorial={openTutorial}/>}</AnimatePresence>\n    <AnimatePresence>{tutorialOpen && <Tutorial role={role} onClose={closeTutorial} onNavigate={setPage}/>}</AnimatePresence>
+    <AnimatePresence>{builderOpen && <NewWorkout key="new-workout" onClose={() => setBuilderOpen(false)} onAdd={w => setWorkouts(items => [w, ...items])}/>}</AnimatePresence>\n    <AnimatePresence>{helpOpen && <HelpCenter role={role} onClose={() => setHelpOpen(false)} onTutorial={openTutorial} onNavigateHelp={slug => setPage(slug)}/>}</AnimatePresence>\n    <AnimatePresence>{tutorialOpen && <Tutorial role={role} onClose={closeTutorial} onNavigate={setPage}/>}</AnimatePresence>
   </div>;
 }
