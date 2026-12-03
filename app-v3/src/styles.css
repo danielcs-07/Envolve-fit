@@ -481,3 +481,11 @@ button { -webkit-tap-highlight-color: transparent; }
 @media (prefers-reduced-motion:reduce) {
   .guide-spotlight, .help-topic-button { transition:none !important; }
 }
+
+@media (min-width:721px) {
+  .tour-backdrop { display:block; }
+  .tour-backdrop .guide-card {
+    position:fixed; right:26px; bottom:26px; width:min(430px,calc(100vw - 52px));
+    max-height:min(72svh,680px); overflow-y:auto;
+  }
+}
