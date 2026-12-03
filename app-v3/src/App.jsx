@@ -64,7 +64,7 @@ function findVisibleTourTarget(target) {
   }) || null;
 }
 
-function Tutorial({ role, onClose, onNavigate }) {
+function Tutorial({ role, onClose, onNavigate, activePage }) {
   const [step, setStep] = useState(0);
   const [spotlight, setSpotlight] = useState(null);
   const items = tutorialContent[role] || tutorialContent.trainer;
@@ -100,7 +100,7 @@ function Tutorial({ role, onClose, onNavigate }) {
       window.removeEventListener("resize", onViewportChange);
       window.removeEventListener("scroll", onViewportChange, true);
     };
-  }, [current.target, current.page, step]);
+  }, [current.target, current.page, step, activePage]);
 
   useEffect(() => {
     const onKeyDown = event => { if (event.key === "Escape") onClose(); };
@@ -348,6 +348,6 @@ export default function App() {
         <Icon name={slug} size={19}/><span>{label}</span></button>)}</nav>
     </div>
     <AnimatePresence>{selectedClient && <StudentDetail key={selectedClient.id} client={selectedClient} onClose={() => setSelectedClient(null)}/>}</AnimatePresence>
-    <AnimatePresence>{builderOpen && <NewWorkout key="new-workout" onClose={() => setBuilderOpen(false)} onAdd={w => setWorkouts(items => [w, ...items])}/>}</AnimatePresence>\n    <AnimatePresence>{helpOpen && <HelpCenter role={role} onClose={() => setHelpOpen(false)} onTutorial={openTutorial} onNavigateHelp={slug => setPage(slug)}/>}</AnimatePresence>\n    <AnimatePresence>{tutorialOpen && <Tutorial role={role} onClose={closeTutorial} onNavigate={setPage}/>}</AnimatePresence>
+    <AnimatePresence>{builderOpen && <NewWorkout key="new-workout" onClose={() => setBuilderOpen(false)} onAdd={w => setWorkouts(items => [w, ...items])}/>}</AnimatePresence>\n    <AnimatePresence>{helpOpen && <HelpCenter role={role} onClose={() => setHelpOpen(false)} onTutorial={openTutorial} onNavigateHelp={slug => setPage(slug)}/>}</AnimatePresence>\n    <AnimatePresence>{tutorialOpen && <Tutorial role={role} onClose={closeTutorial} onNavigate={setPage} activePage={page}/>}</AnimatePresence>
   </div>;
 }
