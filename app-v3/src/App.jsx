@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 
 const clients = [
@@ -35,7 +35,64 @@ const movement = {
 };
 const smooth = { duration: .29, ease: [.22, 1, .36, 1] };
 
-function Icon({ name, size = 20 }) {
+
+const tutorialContent = {
+  trainer: [
+    { title: "Bem-vindo ao Evolve Fit!", body: "Este é seu espaço de trabalho como treinador. Aqui você acompanha alunos, organiza fichas e observa a evolução da sua equipe.", target: "Visão geral", tip: "Comece pelo resumo para entender o que merece sua atenção." },
+    { title: "Conheça seus alunos", body: "Na área Alunos você pode localizar pessoas, consultar o plano e abrir o perfil individual. Na versão completa, aqui estarão os dados sincronizados.", target: "Alunos", tip: "Use a busca para encontrar rapidamente alguém pelo nome." },
+    { title: "Monte fichas de treino", body: "Em Fichas de treino você organiza os planos. Use Nova ficha para criar um rascunho e depois evolua a prescrição com exercícios, séries, repetições e orientações.", target: "Fichas de treino", tip: "Revise a ficha antes de disponibilizá-la ao aluno." },
+    { title: "Acompanhe a evolução", body: "A área Acompanhamento reúne indicadores e frequência. Observe a regularidade e use essas informações para orientar as próximas decisões.", target: "Acompanhamento", tip: "Os indicadores desta demonstração são exemplos, não dados reais." },
+    { title: "Você está pronto!", body: "Você pode rever este guia quando quiser pelo botão de ajuda. Explore o menu e experimente as telas no seu ritmo.", target: "Central de ajuda", tip: "Esta versão é demonstrativa e ainda não está conectada ao Firebase." }
+  ],
+  student: [
+    { title: "Bem-vindo à sua área de treino!", body: "Aqui você encontra o treino do dia, acompanha o que já concluiu e consulta seu histórico. Vamos conhecer cada parte.", target: "Início", tip: "O cartão principal mostra o treino sugerido para hoje." },
+    { title: "Encontre seu treino", body: "Abra Meu treino para ver os exercícios, séries e repetições. Toque em cada exercício para marcar quando terminar.", target: "Meu treino", tip: "Seu progresso é atualizado conforme você marca os exercícios." },
+    { title: "Veja sua evolução", body: "Em Evolução você encontra indicadores de frequência e progresso. Use esses dados para acompanhar sua consistência ao longo do tempo.", target: "Evolução", tip: "Na versão conectada, os dados virão dos seus registros reais." },
+    { title: "Consulte seu histórico", body: "O Histórico reúne as sessões realizadas. É um jeito fácil de lembrar o que você já treinou.", target: "Histórico", tip: "Converse com seu treinador se precisar ajustar o plano." },
+    { title: "Tudo pronto!", body: "Você pode abrir este tutorial novamente na Central de ajuda sempre que tiver dúvidas.", target: "Central de ajuda", tip: "Bom treino. Respeite seus limites e siga as orientações do profissional." }
+  ]
+};
+function Tutorial({ role, onClose, onNavigate }) {
+  const [step, setStep] = useState(0);
+  const items = tutorialContent[role];
+  const current = items[step];
+  const last = step === items.length - 1;
+  const destination = role === "trainer" ? ["home", "users", "dumbbell", "chart", "home"] : ["home", "dumbbell", "chart", "calendar", "home"];
+  return <motion.div className="guide-backdrop" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onMouseDown={onClose}>
+    <motion.section className="guide-card" initial={{ opacity: 0, y: 28, scale: .96 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 18, scale: .98 }} transition={smooth} onMouseDown={e => e.stopPropagation()} role="dialog" aria-modal="true" aria-labelledby="guide-title">
+      <div className="guide-top"><span className="guide-symbol"><Icon name="spark" size={22}/></span><button className="icon-button" onClick={onClose} aria-label="Fechar tutorial"><Icon name="close"/></button></div>
+      <div className="guide-progress"><span style={{ width: ((step + 1) / items.length * 100) + "%" }}/></div>
+      <span className="eyebrow">GUIA INICIAL · {role === "trainer" ? "TREINADOR" : "ALUNO"} · ETAPA {step + 1} DE {items.length}</span>
+      <h2 id="guide-title">{current.title}</h2><p className="guide-body">{current.body}</p>
+      <div className="guide-tip"><Icon name="spark" size={17}/><span><strong>{current.target}</strong><br/>{current.tip}</span></div>
+      <div className="guide-footer"><button className="button button-soft" onClick={onClose}>Pular tutorial</button><div><button className="guide-back" disabled={step === 0} onClick={() => setStep(v => Math.max(0, v - 1))}>Voltar</button><button className="button button-primary" onClick={() => { if (last) onClose(); else { onNavigate(destination[step + 1]); setStep(v => v + 1); } }}>{last ? "Começar a usar" : "Próximo"} <Icon name="arrow" size={16}/></button></div></div>
+    </motion.section>
+  </motion.div>;
+}
+function HelpCenter({ role, onClose, onTutorial }) {
+  const trainerHelp = [
+    ["Painel inicial", "Veja os indicadores, atividades recentes e pontos que precisam de atenção."],
+    ["Alunos", "Entre em Alunos, pesquise pelo nome e abra um perfil para consultar as informações."],
+    ["Fichas de treino", "Acesse Fichas de treino e escolha Nova ficha para começar um rascunho."],
+    ["Acompanhamento", "Consulte os indicadores de frequência e a evolução geral da equipe."]
+  ];
+  const studentHelp = [
+    ["Início", "Confira o treino sugerido e o resumo do seu progresso."],
+    ["Meu treino", "Abra a sessão, confira séries e repetições e marque cada exercício ao concluir."],
+    ["Evolução", "Acompanhe seus indicadores e a regularidade dos treinos."],
+    ["Histórico", "Consulte as sessões registradas anteriormente."]
+  ];
+  return <motion.div className="guide-backdrop" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onMouseDown={onClose}>
+    <motion.section className="help-card" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 16 }} onMouseDown={e => e.stopPropagation()} role="dialog" aria-modal="true" aria-labelledby="help-title">
+      <div className="sheet-top"><span className="eyebrow">EVOLVE FIT · CENTRAL DE AJUDA</span><button className="icon-button" onClick={onClose} aria-label="Fechar ajuda"><Icon name="close"/></button></div>
+      <h2 id="help-title">Como podemos ajudar?</h2><p className="help-intro">Orientações rápidas para você encontrar cada recurso.</p>
+      <div className="help-topics">{(role === "trainer" ? trainerHelp : studentHelp).map(([title, body], i) => <div className="help-topic" key={title}><span>{String(i + 1).padStart(2, "0")}</span><div><strong>{title}</strong><p>{body}</p></div></div>)}</div>
+      <div className="help-note"><Icon name="info" size={18}/><span>Esta é uma demonstração independente. Os dados são fictícios e ainda não são enviados ao Firebase.</span></div>
+      <button className="button button-primary help-restart" onClick={onTutorial}>Assistir ao tutorial completo <Icon name="arrow" size={16}/></button>
+    </motion.section>
+  </motion.div>;
+}
+\nfunction Icon({ name, size = 20 }) {
   const paths = {
     home: <><rect x="3" y="3" width="7" height="7" rx="1.4"/><rect x="14" y="3" width="7" height="7" rx="1.4"/><rect x="3" y="14" width="7" height="7" rx="1.4"/><rect x="14" y="14" width="7" height="7" rx="1.4"/></>,
     users: <><circle cx="9" cy="8" r="3.1"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M17 5a3 3 0 0 1 0 6M17 14a5 5 0 0 1 4 5v1"/></>,
@@ -54,7 +111,7 @@ function Icon({ name, size = 20 }) {
     trend: <><path d="m3 16 6-6 4 4 8-8M15 6h6v6"/></>,
     spark: <path d="m12 2 2.3 7.7L22 12l-7.7 2.3L12 22l-2.3-7.7L2 12l7.7-2.3z"/>,
     notification: <><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></>,
-    filter: <><path d="M3 5h18M7 12h10M10 19h4"/></>
+    filter: <><path d="M3 5h18M7 12h10M10 19h4"/>,\n    help: <><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 4.2 1.8c-1.1 1-1.8 1.3-1.8 3M12 17h.01"/></>,\n    info: <><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></>
   };
   return <svg viewBox="0 0 24 24" width={size} height={size} fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{paths[name] || paths.home}</svg>;
 }
@@ -207,10 +264,10 @@ export default function App() {
   const [builderOpen, setBuilderOpen] = useState(false);
   const [workouts, setWorkouts] = useState(initialWorkouts);
   const [completed, setCompleted] = useState(false);
-  const [done, setDone] = useState([false, false, false, false]);
+  const [done, setDone] = useState([false, false, false, false]);\n  const [tutorialOpen, setTutorialOpen] = useState(() => { try { return localStorage.getItem("evolve-fit-guide-trainer") !== "done"; } catch { return true; } });\n  const [helpOpen, setHelpOpen] = useState(false);\n  useEffect(() => { try { if (localStorage.getItem("evolve-fit-guide-trainer") === "done") setTutorialOpen(false); } catch {} }, []);\n  function closeTutorial() { try { localStorage.setItem("evolve-fit-guide-" + role, "done"); } catch {} setTutorialOpen(false); }\n  function openTutorial() { setHelpOpen(false); setTutorialOpen(true); }
   const nav = role === "trainer" ? trainerNav : studentNav;
   const sectionTitle = useMemo(() => (nav.find(([slug]) => slug === page) || nav[0])[1], [nav, page]);
-  function chooseRole(next) { setRole(next); setPage("home"); setSelectedClient(null); setBuilderOpen(false); }
+  function chooseRole(next) { setRole(next); setPage("home"); setSelectedClient(null); setBuilderOpen(false); setHelpOpen(false); try { if (localStorage.getItem("evolve-fit-guide-" + next) !== "done") setTutorialOpen(true); } catch {} }
   return <div className="app-shell">
     <aside className="sidebar">
       <button className="wordmark" onClick={() => setPage("home")} aria-label="Ir para início"><span className="logo-mark">E<span>✦</span></span><span>EVOLVE<span className="brand-accent">FIT</span><small>TRAINING PLATFORM</small></span></button>
@@ -222,7 +279,7 @@ export default function App() {
     </aside>
     <div className="main">
       <header className="topbar"><div className="topbar-location"><span className="crumb">Workspace</span><Icon name="chevron" size={15}/><strong>{sectionTitle}</strong></div>
-        <div className="topbar-actions"><div className="role-switch" role="group" aria-label="Área do aplicativo"><button className={role === "trainer" ? "active" : ""} onClick={() => chooseRole("trainer")}>Treinador</button><button className={role === "student" ? "active" : ""} onClick={() => chooseRole("student")}>Aluno</button></div><span className="top-avatar">EF</span></div>
+        <div className="topbar-actions"><button className="help-trigger" onClick={() => setHelpOpen(true)} aria-label="Abrir central de ajuda"><Icon name="help" size={18}/><span>Ajuda</span></button><div className="role-switch" role="group" aria-label="Área do aplicativo"><button className={role === "trainer" ? "active" : ""} onClick={() => chooseRole("trainer")}>Treinador</button><button className={role === "student" ? "active" : ""} onClick={() => chooseRole("student")}>Aluno</button></div><span className="top-avatar">EF</span></div>
       </header>
       <div className="demo-note"><span className="demo-pulse"/> DEMONSTRAÇÃO INTERATIVA <span>· Sem conexão com dados reais</span></div>
       <main className="page-content"><AnimatePresence mode="wait" initial={false}>
@@ -236,6 +293,6 @@ export default function App() {
         <Icon name={slug} size={19}/><span>{label}</span></button>)}</nav>
     </div>
     <AnimatePresence>{selectedClient && <StudentDetail key={selectedClient.id} client={selectedClient} onClose={() => setSelectedClient(null)}/>}</AnimatePresence>
-    <AnimatePresence>{builderOpen && <NewWorkout key="new-workout" onClose={() => setBuilderOpen(false)} onAdd={w => setWorkouts(items => [w, ...items])}/>}</AnimatePresence>
+    <AnimatePresence>{builderOpen && <NewWorkout key="new-workout" onClose={() => setBuilderOpen(false)} onAdd={w => setWorkouts(items => [w, ...items])}/>}</AnimatePresence>\n    <AnimatePresence>{helpOpen && <HelpCenter role={role} onClose={() => setHelpOpen(false)} onTutorial={openTutorial}/>}</AnimatePresence>\n    <AnimatePresence>{tutorialOpen && <Tutorial role={role} onClose={closeTutorial} onNavigate={setPage}/>}</AnimatePresence>
   </div>;
 }
