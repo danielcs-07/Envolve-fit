@@ -111,7 +111,7 @@ function HelpCenter({ role, onClose, onTutorial }) {
     trend: <><path d="m3 16 6-6 4 4 8-8M15 6h6v6"/></>,
     spark: <path d="m12 2 2.3 7.7L22 12l-7.7 2.3L12 22l-2.3-7.7L2 12l7.7-2.3z"/>,
     notification: <><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></>,
-    filter: <><path d="M3 5h18M7 12h10M10 19h4"/>,\n    help: <><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 4.2 1.8c-1.1 1-1.8 1.3-1.8 3M12 17h.01"/></>,\n    info: <><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></>
+    filter: <><path d="M3 5h18M7 12h10M10 19h4"/></>,\n    help: <><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 4.2 1.8c-1.1 1-1.8 1.3-1.8 3M12 17h.01"/></>,\n    info: <><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></>
   };
   return <svg viewBox="0 0 24 24" width={size} height={size} fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{paths[name] || paths.home}</svg>;
 }
