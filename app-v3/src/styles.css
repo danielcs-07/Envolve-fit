@@ -360,3 +360,71 @@ button { -webkit-tap-highlight-color: transparent; }
 @media (prefers-reduced-motion: reduce) {
   .button, .mobile-nav button { transition: none !important; }
 }
+
+/* Onboarding e central de ajuda — Evolve Fit 3.2 */
+.help-trigger {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  min-height: 38px; padding: 0 12px; border: 1px solid #e2eadc;
+  border-radius: 11px; background: #fff; color: #426b43;
+  font-size: 11px; font-weight: 800; transition: background .18s ease, transform .18s ease, border-color .18s ease;
+}
+.help-trigger:hover { background: #f1f8e9; border-color: #cfe2c1; transform: translateY(-1px); }
+.help-trigger:active { transform: scale(.97); }
+.guide-backdrop {
+  position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center;
+  padding: 20px; background: rgba(15,31,19,.48); backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.guide-card, .help-card {
+  width: min(100%, 510px); max-height: min(90svh, 760px); overflow-y: auto;
+  background: #fff; color: #203d2a; border: 1px solid #e3ebdd; border-radius: 25px;
+  padding: 27px; box-shadow: 0 26px 90px rgba(16,37,20,.25);
+}
+.guide-top { display:flex; align-items:center; justify-content:space-between; margin-bottom: 21px; }
+.guide-symbol { display:grid; place-items:center; width:45px; height:45px; border-radius:15px; background:#eaf5df; color:#5a8a3e; }
+.guide-progress { height:5px; background:#edf2e9; border-radius:99px; overflow:hidden; margin-bottom:25px; }
+.guide-progress span { display:block; height:100%; border-radius:99px; background:linear-gradient(90deg,#8bbd4d,#c9f477); transition:width .28s ease; }
+.guide-card h2, .help-card h2 { margin:10px 0 10px; color:#203d2a; font:800 clamp(25px,5vw,32px)/1.12 "Outfit",sans-serif; letter-spacing:-.05em; }
+.guide-body, .help-intro { color:#718271; font-size:14px; line-height:1.7; margin:0; }
+.guide-tip { display:flex; gap:12px; align-items:flex-start; margin:24px 0; padding:16px; border:1px solid #e2edda; border-radius:15px; background:#f5faef; color:#668052; font-size:12px; line-height:1.6; }
+.guide-tip svg { flex:0 0 auto; margin-top:2px; color:#77a448; }
+.guide-tip strong { color:#355d35; }
+.guide-footer { display:flex; align-items:center; justify-content:space-between; gap:10px; padding-top:18px; border-top:1px solid #edf1e9; }
+.guide-footer > div { display:flex; align-items:center; gap:12px; }
+.guide-back { border:0; background:transparent; color:#6e826d; padding:10px 5px; font-size:12px; font-weight:800; }
+.guide-back:disabled { opacity:.35; cursor:not-allowed; }
+.help-card { width:min(100%,560px); }
+.help-card .sheet-top { margin-bottom:20px; }
+.help-intro { margin-bottom:19px; }
+.help-topics { display:grid; gap:10px; margin:20px 0; }
+.help-topic { display:flex; align-items:flex-start; gap:13px; padding:14px; border:1px solid #e8eee4; border-radius:15px; background:#fcfdfb; }
+.help-topic > span { display:grid; place-items:center; flex:0 0 34px; height:34px; border-radius:11px; background:#eef6e7; color:#5d8745; font:800 11px "Outfit",sans-serif; }
+.help-topic strong { display:block; margin:1px 0 4px; color:#2d4b32; font-size:13px; }
+.help-topic p { margin:0; color:#788878; font-size:11px; line-height:1.55; }
+.help-note { display:flex; gap:10px; align-items:flex-start; padding:13px; border-radius:13px; background:#f5f7f2; color:#7a8977; font-size:10px; line-height:1.55; }
+.help-note svg { flex:0 0 auto; color:#739b53; }
+.help-restart { width:100%; margin-top:17px; }
+@media(max-width:720px) {
+  .help-trigger { width:37px; min-width:37px; height:37px; min-height:37px; padding:0; border-radius:11px; }
+  .help-trigger span { display:none; }
+  .topbar-actions { gap:6px; }
+  .guide-backdrop { align-items:end; padding:0; }
+  .guide-card, .help-card {
+    width:100%; max-height:91svh; border-radius:24px 24px 0 0;
+    padding:23px 19px calc(20px + env(safe-area-inset-bottom));
+    animation: guide-sheet-in .32s cubic-bezier(.2,.8,.2,1) both;
+  }
+  .guide-top { margin-bottom:17px; }
+  .guide-progress { margin-bottom:21px; }
+  .guide-card h2, .help-card h2 { font-size:28px; }
+  .guide-body, .help-intro { font-size:13px; }
+  .guide-footer { align-items:stretch; }
+  .guide-footer > div { gap:8px; }
+  .guide-footer .button { padding-inline:12px; }
+  .help-topic { padding:12px; }
+}
+@keyframes guide-sheet-in { from { transform:translateY(28px); opacity:.65; } to { transform:translateY(0); opacity:1; } }
+@media(prefers-reduced-motion:reduce) {
+  .guide-progress span, .help-trigger { transition:none !important; }
+  .guide-card, .help-card { animation:none !important; }
+}
