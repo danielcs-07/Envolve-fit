@@ -428,3 +428,56 @@ button { -webkit-tap-highlight-color: transparent; }
   .guide-progress span, .help-trigger { transition:none !important; }
   .guide-card, .help-card { animation:none !important; }
 }
+
+
+/* Tour contextual — destaque real dos elementos da interface */
+.guide-backdrop { z-index: 1000; }
+.guide-spotlight {
+  position: fixed; z-index: 1001; pointer-events: none;
+  border: 2px solid #a6d96b; border-radius: 16px;
+  background: rgba(173, 218, 116, .08);
+  box-shadow: 0 0 0 9999px rgba(10, 24, 14, .64), 0 0 0 5px rgba(166, 217, 107, .18), 0 10px 35px rgba(13, 34, 17, .22);
+  transition: top .22s ease, left .22s ease, width .22s ease, height .22s ease;
+}
+.guide-card { position: relative; z-index: 1002; }
+.guide-step-line { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.guide-counter { color:#7e9279; font:800 11px "Outfit",sans-serif; letter-spacing:.04em; }
+.guide-target {
+  display:flex; align-items:center; gap:11px; margin:20px 0 12px; padding:13px 14px;
+  border:1px solid #dcebcf; border-radius:15px; background:#f7fbf2;
+}
+.guide-target-icon { display:grid; place-items:center; flex:0 0 36px; width:36px; height:36px; border-radius:12px; background:#e7f3db; color:#608e3d; }
+.guide-target > span:nth-child(2) { display:grid; gap:3px; min-width:0; }
+.guide-target small { color:#91a18b; font-size:8px; font-weight:900; letter-spacing:.1em; }
+.guide-target strong { color:#315438; font-size:12px; }
+.guide-target-status { margin-left:auto; color:#72965b; font-size:9px; font-weight:800; text-align:right; }
+.guide-tip { margin:0 0 20px; }
+.guide-tip > span { color:#657b5e; }
+.help-topic-button { width:100%; text-align:left; cursor:pointer; color:inherit; font:inherit; }
+.help-topic-button > svg { flex:0 0 auto; margin-left:auto; color:#7b9870; }
+.help-topic-button:hover { border-color:#c9dfba; background:#f5faef; transform:translateY(-1px); }
+.help-topic-button:focus-visible, .guide-card button:focus-visible, .help-card button:focus-visible {
+  outline:3px solid rgba(132,184,80,.48); outline-offset:3px;
+}
+@media (max-width:720px) {
+  .guide-backdrop { align-items:flex-end; }
+  .guide-card {
+    width:100%; max-height:min(76svh,650px); overflow-y:auto;
+    margin:0 0 calc(78px + env(safe-area-inset-bottom));
+    border-radius:22px; padding:20px 17px;
+    box-shadow:0 18px 65px rgba(16,37,20,.32);
+  }
+  .guide-card h2 { font-size:25px; }
+  .guide-body { font-size:12px; line-height:1.55; }
+  .guide-target { margin-top:15px; padding:11px; }
+  .guide-target-status { max-width:80px; }
+  .guide-tip { margin-bottom:14px; padding:12px; }
+  .guide-footer { gap:8px; }
+  .guide-footer > div { gap:5px; }
+  .guide-footer .button { min-height:40px; padding-inline:11px; }
+  .guide-back { padding-inline:4px; }
+  .help-card { margin:0; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .guide-spotlight, .help-topic-button { transition:none !important; }
+}
