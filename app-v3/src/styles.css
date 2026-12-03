@@ -195,3 +195,168 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px s
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms!important; animation-duration: 0.01ms!important; scroll-behavior: auto!important; }
 }
+
+/* Evolve Fit 3.1 — direção sporty / light / mobile-first */
+:root {
+  color-scheme: light;
+  --ef-ink: #17291d;
+  --ef-muted: #748276;
+  --ef-green: #285b35;
+  --ef-lime: #c9f477;
+  --ef-canvas: #f3f6f0;
+  --ef-line: #e4eae0;
+  --ef-radius: 20px;
+}
+html { background: var(--ef-canvas); }
+body { background: var(--ef-canvas); color: var(--ef-ink); }
+button { -webkit-tap-highlight-color: transparent; }
+.main { background: var(--ef-canvas); }
+.topbar {
+  position: sticky; top: 0; z-index: 25;
+  min-height: 74px; background: rgba(255,255,255,.92);
+  border-bottom-color: rgba(220,230,216,.85);
+  backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+}
+.topbar-location { color: #829183; }
+.topbar-location strong { color: var(--ef-ink); font-size: 13px; }
+.top-avatar { border-radius: 13px; background: #e8f4dc; border-color: #d7e9c7; color: #315d38; }
+.demo-note {
+  background: #edf5e6; color: #426b3e; border-bottom-color: #e0ead8;
+  font-size: 9px; letter-spacing: .08em;
+}
+.page-content { padding-top: 30px; }
+.section-head { margin-bottom: 24px; }
+.section-head h1 { color: var(--ef-ink); font-size: clamp(30px, 4vw, 44px); }
+.section-head h1 em { color: #6b9d39; }
+.section-head p { color: #778579; }
+.button { min-height: 46px; border-radius: 13px; transition: transform .18s ease, box-shadow .18s ease, background .18s ease; }
+.button:active { transform: scale(.975); }
+.button-primary { background: var(--ef-lime); border-color: #b8e45e; box-shadow: 0 5px 14px rgba(113,151,56,.13); }
+.button-primary:hover { background: #d8fa9c; box-shadow: 0 8px 20px rgba(113,151,56,.18); }
+.metric, .surface, .workout-tile {
+  border-radius: var(--ef-radius); border-color: var(--ef-line);
+  box-shadow: 0 5px 22px rgba(29,54,30,.035);
+}
+.metric { position: relative; overflow: hidden; }
+.metric::after {
+  content: ""; position: absolute; left: 0; top: 17px; bottom: 17px;
+  width: 3px; border-radius: 0 4px 4px 0; background: #c6e98b;
+}
+.metric-emphasis { background: linear-gradient(145deg,#fbfff5,#f1f8e9); border-color: #dcebcf; }
+.metric strong { color: var(--ef-ink); }
+.metric-icon { background: #eff6e8; color: #568243; border-radius: 11px; }
+.surface-head h2 { color: var(--ef-ink); }
+.clients-pane, .activity-pane { box-shadow: 0 5px 22px rgba(29,54,30,.035); }
+.roster-row { transition: background .18s ease; }
+.roster-row:hover { background: #fbfdf9; }
+.chip { border-radius: 999px; padding: 6px 10px; }
+.chart-bar { border-radius: 8px 8px 3px 3px; background: #b8d98f; }
+.chart-bar.best { background: #78a943; }
+.training-feature {
+  position: relative; isolation: isolate; overflow: hidden;
+  background: linear-gradient(135deg,#f1f8e8 0%,#e7f2d9 55%,#d9edc6 100%);
+  border: 1px solid #dceacb; border-radius: 22px; color: #203b27;
+  box-shadow: 0 10px 28px rgba(59,100,43,.08);
+}
+.training-feature::after {
+  content: ""; position: absolute; z-index: -1; width: 230px; height: 230px;
+  right: -85px; top: -90px; border: 32px solid rgba(115,166,67,.11);
+  border-radius: 50%; box-shadow: 0 0 0 25px rgba(115,166,67,.06), 0 0 0 55px rgba(115,166,67,.035);
+}
+.training-feature .eyebrow { color: #648a43; }
+.training-feature h2 { color: #1b3522; }
+.training-feature p { color: #667b65; }
+.feature-facts { color: #526d50; }
+.exercise-line { border-radius: 17px; box-shadow: 0 3px 14px rgba(30,55,31,.035); }
+.exercise-line.done { background: #f4faed; border-color: #cfe4bc; }
+.exercise-num { border-radius: 13px; background: #edf5e6; color: #4f7c3e; }
+.check-square { border-radius: 10px; }
+.overlay { background: rgba(13,28,17,.43); }
+.detail-sheet { border-radius: 24px 0 0 24px; }
+.modal { border-radius: 22px; }
+.mobile-nav {
+  background: rgba(255,255,255,.94); border-color: #e1e9dc;
+  box-shadow: 0 12px 40px rgba(24,48,27,.16);
+}
+.mobile-nav button { transition: background .2s ease, color .2s ease, transform .2s ease; }
+.mobile-nav button.active { background: #eaf6dc; color: #315f35; }
+.mobile-nav button.active svg { transform: translateY(-1px) scale(1.06); }
+.nav-button.selected .nav-highlight { background: var(--ef-lime); }
+.nav-button.selected { color: #1b3623; }
+@media (max-width: 720px) {
+  .main { padding-bottom: calc(104px + env(safe-area-inset-bottom)); }
+  .topbar {
+    min-height: 68px; padding: 10px 14px; gap: 8px;
+    box-shadow: 0 3px 16px rgba(28,49,28,.035);
+  }
+  .topbar-location { min-width: 0; gap: 8px; }
+  .topbar-location::before {
+    content: "E"; display: grid; place-items: center; flex: 0 0 34px;
+    width: 34px; height: 34px; border-radius: 11px;
+    color: #23452b; background: var(--ef-lime);
+    font: 900 19px/1 "Outfit",sans-serif; box-shadow: 0 3px 8px rgba(95,139,48,.13);
+  }
+  .topbar-location strong { font-size: 12px; }
+  .topbar-actions { gap: 7px; }
+  .role-switch { padding: 3px; border-radius: 10px; }
+  .role-switch button { min-height: 33px; padding: 6px 8px; font-size: 9px; }
+  .top-avatar { width: 33px; height: 33px; border-radius: 11px; }
+  .demo-note { padding: 8px 15px; font-size: 8px; }
+  .page-content { padding: 24px 15px 18px; }
+  .section-head { gap: 15px; margin-bottom: 20px; }
+  .section-head h1 { font-size: clamp(29px, 8vw, 35px); letter-spacing: -.06em; margin: 8px 0 7px; }
+  .section-head p { font-size: 12px; line-height: 1.5; }
+  .section-head > .button { width: 100%; }
+  .metrics-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; margin-bottom: 15px; }
+  .metric { min-height: 132px; padding: 15px 13px 14px 16px; border-radius: 17px; }
+  .metric::after { top: 15px; bottom: 15px; }
+  .metric-top { align-items: flex-start; font-size: 10px; line-height: 1.3; gap: 5px; }
+  .metric-icon { flex: 0 0 29px; width: 29px; height: 29px; }
+  .metric strong { font-size: clamp(27px,8vw,34px); margin: 13px 0 3px; }
+  .metric small { display: block; font-size: 9px; line-height: 1.35; }
+  .workspace-grid { gap: 13px; margin-bottom: 13px; }
+  .surface { border-radius: 18px; }
+  .surface-head { padding: 18px 15px 14px; }
+  .surface-head h2 { font-size: 16px; }
+  .surface-head p { font-size: 10px; }
+  .roster-row { padding: 13px 14px; }
+  .feed { padding: 0 15px 8px; }
+  .feed-row { padding: 12px 0; }
+  .chart-area { height: 195px; padding: 10px 13px 20px; }
+  .chart-bar-stage { height: 116px; }
+  .mobile-nav {
+    left: 10px; right: 10px; bottom: calc(8px + env(safe-area-inset-bottom));
+    padding: 6px; border-radius: 19px; gap: 2px;
+  }
+  .mobile-nav button { min-height: 57px; border-radius: 13px; font-size: 9px; }
+  .mobile-nav button svg { width: 20px; height: 20px; }
+  .student-grid { gap: 13px; }
+  .training-feature { min-height: 300px; padding: 25px 22px; border-radius: 21px; }
+  .training-feature h2 { font-size: 29px; }
+  .training-feature p { font-size: 12px; }
+  .exercise-line { padding: 15px 13px; gap: 11px; }
+  .exercise-copy strong { font-size: 14px; }
+  .session-footer { border-radius: 17px; padding: 16px; }
+  .detail-sheet {
+    align-self: flex-end; width: 100%; min-height: 0; max-height: 90svh;
+    border-radius: 24px 24px 0 0; padding: 23px 19px calc(24px + env(safe-area-inset-bottom));
+  }
+  .detail-identity { margin: 23px 0; }
+  .modal {
+    align-self: flex-end; width: 100%; margin: 0; border-radius: 23px 23px 0 0;
+    padding: 23px 19px calc(22px + env(safe-area-inset-bottom));
+  }
+  .modal-footer { flex-direction: column-reverse; }
+  .modal-footer .button { width: 100%; }
+}
+@media (max-width: 390px) {
+  .topbar { padding-inline: 10px; }
+  .role-switch button { padding-inline: 6px; font-size: 8px; }
+  .page-content { padding-inline: 12px; }
+  .metric { padding-left: 14px; }
+  .metric-top { font-size: 9px; }
+  .mobile-nav button { font-size: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .button, .mobile-nav button { transition: none !important; }
+}
