@@ -109,7 +109,7 @@ function Tutorial({ role, onClose, onNavigate, activePage }) {
   }, [onClose]);
 
   const move = direction => setStep(value => Math.min(items.length - 1, Math.max(0, value + direction)));
-  return <motion.div className="guide-backdrop" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} aria-live="polite">
+  return <motion.div className="guide-backdrop tour-backdrop" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} aria-live="polite">
     {spotlight && <motion.div className="guide-spotlight" initial={{ opacity: 0, scale: .97 }} animate={{ opacity: 1, scale: 1 }} transition={smooth} style={{ top: spotlight.top, left: spotlight.left, width: spotlight.width, height: spotlight.height }} aria-hidden="true"/>}
     <motion.section className="guide-card" initial={{ opacity: 0, y: 28, scale: .96 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 18, scale: .98 }} transition={smooth} role="dialog" aria-modal="true" aria-labelledby="guide-title" aria-describedby="guide-description">
       <div className="guide-top"><span className="guide-symbol"><Icon name="spark" size={22}/></span><button className="icon-button" onClick={onClose} aria-label="Fechar tutorial"><Icon name="close"/></button></div>
